@@ -361,6 +361,47 @@
         </div>     
 
 </section>
+
+    
+<section class="card">
+  <h2>Secret Access</h2>
+
+  <p>
+    特別な8桁のコードを入力してください。
+  </p>
+
+  <input
+    type="password"
+    id="secretCode"
+    maxlength="8"
+    inputmode="numeric"
+    placeholder="8桁の数字"
+    style="padding: 12px; border-radius: 8px; width: 180px;"
+  />
+
+  <button class="button" onclick="checkCode()">
+    UNLOCK
+  </button>
+
+  <p id="message"></p>
+</section>
+
+<script>
+function checkCode() {
+
+  const correctCode = "12345678";
+
+  const input = document.getElementById("secretCode").value;
+
+  if (input === correctCode) {
+    window.location.href = "secret.html";
+  } else {
+    document.getElementById("message").textContent =
+      "コードが違います。もう一度お試しください。";
+  }
+}
+</script>
+
     
 
     <footer>
