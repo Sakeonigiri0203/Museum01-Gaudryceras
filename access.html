@@ -147,6 +147,47 @@
         font-size: 3rem;
       }
     }
+
+     /* 認定証作成 */
+      #certificateArea {
+        margin-top: 25px;
+        padding: 20px;
+        background: rgba(217, 185, 145, 0.08);
+        border: 1px solid #d9b991;
+        border-radius: 12px;
+      }
+      
+      #certificateArea label {
+        font-weight: bold;
+        color: #e6c8a0;
+      }
+      
+      #certificateArea input {
+        margin-bottom: 10px;
+      }
+      
+      #certificateArea .button {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+      }
+
+
+        .button {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: bold;
+      background: #d9b991;
+      color: #2f2925;
+      cursor: pointer;
+    }
+    
+    .button:hover {
+      opacity: 0.85;
+    }
+        
       </style>
 </head>
 
@@ -236,6 +277,52 @@
   </div>
 
   <p id="message"></p>
+     
+<!-- 全問正解後に表示する認定証発行画面 -->
+<div id="certificateArea" style="display: none;">
+
+  <hr style="border-color: #d9b991; margin: 30px 0;">
+
+  <h2 style="text-align: center; color: #e6c8a0;">
+    発掘マスター認定！
+  </h2>
+
+  <p>
+    おめでとうございます！<br>
+    8問すべて正解しました。<br>
+    認定証を発行するため、ニックネームを入力してください。
+  </p>
+
+  <label for="nickname">ニックネーム</label><br>
+
+  <input
+    type="text"
+    id="nickname"
+    maxlength="15"
+    placeholder="例：アンモナイト博士"
+    style="max-width: 300px; width: 100%; margin-top: 8px;"
+  >
+
+  <p style="font-size: 0.85rem; color: #ccb59a;">
+    ※ニックネームは20文字以内で入力してください。
+  </p>
+
+  <button type="button" id="downloadPNG">
+    認定証を画像でダウンロード
+  </button>
+
+  <button type="button" id="downloadPDF">
+    認定証をPDFでダウンロード
+  </button>
+
+  <p id="certificateMessage"></p>
+
+  <a class="button" href="secret.html">
+    限定コンテンツへ進む
+  </a>
+
+</div>
+
 
 </section>
 
@@ -245,17 +332,13 @@
 
   </div>
 
-  <script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
+<script>
    
+
 const correctAnswers = [
-  "8",
-  "0",
-  "3",
-  "5",
-  "5",
-  "3",
-  "1",
-  "9"
+  "8", "0", "3", "5", "5", "3", "1", "9"
 ];
 
 document.getElementById("quizForm").addEventListener("submit", function(event) {
@@ -277,32 +360,165 @@ document.getElementById("quizForm").addEventListener("submit", function(event) {
     }
   }
 
-  // 正解数を右側の枠に表示
   const scoreNumber = document.getElementById("scoreNumber");
-
   scoreNumber.textContent = correctCount;
-
-  // いったん色を通常色に戻す
   scoreNumber.classList.remove("success");
 
   if (correctCount === 8) {
 
-    // 全問正解なら緑色にする
     scoreNumber.classList.add("success");
 
     document.getElementById("message").textContent =
-      "全問正解です！扉が開きます……";
+      "全問正解です！発掘マスター認定！";
 
-    setTimeout(function() {
-      window.location.href = "secret.html";
-    }, 1500);
+    // 認定証の入力画面を表示
+    document.getElementById("certificateArea").style.display = "block";
+
+    // クイズの再回答を防止
+    document.getElementById("quizForm").style.display = "none";
+
+    // 認定証の入力画面まで移動
+    document.getElementById("certificateArea").scrollIntoView({
+      behavior: "smooth"
+    });
 
   } else {
 
     document.getElementById("message").textContent =
-      "残念！もう一度挑戦してください。";
+      "残念！8問中、正解は " + correctCount +
+      " 問です。もう一度挑戦してください！";
 
   }
+});
+
+
+// 認定証を描く
+function createCertificate() {
+
+  const nickname = document.getElementById("nickname").value.trim();
+
+  if (nickname === "") {
+    document.getElementById("certificateMessage").textContent =
+      "ニックネームを入力してください！";
+    return null;
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 850;
+
+  const ctx = canvas.getContext("2d");
+
+  // 背景
+  ctx.fillStyle = "#f3e6d3";
+  ctx.fillRect(0, 0, 1200, 850);
+
+  // 外枠
+  ctx.strokeStyle = "#6b3e27";
+  ctx.lineWidth = 18;
+  ctx.strokeRect(35, 35, 1130, 780);
+
+  // 内枠
+  ctx.strokeStyle = "#b58b5e";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(60, 60, 1080, 730);
+
+  // タイトル
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#5a321f";
+  ctx.font = "bold 64px sans-serif";
+  ctx.fillText("発掘マスター認定証", 600, 190);
+
+  // 飾り線
+  ctx.strokeStyle = "#b58b5e";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(220, 235);
+  ctx.lineTo(980, 235);
+  ctx.stroke();
+
+  // ニックネーム
+  ctx.fillStyle = "#3b2b21";
+  ctx.font = "36px sans-serif";
+  ctx.fillText("次の者は、すべての謎を解き明かしたことをここに認定します。", 600, 340);
+
+  // 長い名前にも対応
+  let nameFontSize = 66;
+  ctx.font = "bold " + nameFontSize + "px sans-serif";
+
+  while (ctx.measureText(nickname).width > 850 && nameFontSize > 32) {
+    nameFontSize -= 2;
+    ctx.font = "bold " + nameFontSize + "px sans-serif";
+  }
+
+  ctx.fillStyle = "#8b3d2e";
+  ctx.fillText(nickname + " 殿", 600, 470);
+
+  // 認定文
+  ctx.fillStyle = "#3b2b21";
+  ctx.font = "32px sans-serif";
+  ctx.fillText("ゴードリセラスの謎を解き明かし、", 600, 565);
+  ctx.fillText("発掘マスターとしての資格を得ました。", 600, 615);
+
+  // 日付
+  const today = new Date();
+  const dateText = today.toLocaleDateString("ja-JP", {
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+
+  ctx.font = "30px sans-serif";
+  ctx.fillText("認定日：" + dateText, 600, 710);
+
+  // 発行元
+  ctx.font = "24px sans-serif";
+  ctx.fillStyle = "#6b3e27";
+  ctx.fillText("北海道大学総合博物館限定・発掘ラバーコースター", 600, 760);
+
+  return canvas;
+}
+
+
+// PNG画像のダウンロード
+document.getElementById("downloadPNG").addEventListener("click", function() {
+
+  const canvas = createCertificate();
+
+  if (!canvas) return;
+
+  const link = document.createElement("a");
+  link.download = "発掘マスター認定証.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+
+  document.getElementById("certificateMessage").textContent =
+    "認定証をダウンロードしました！";
+});
+
+
+// PDFのダウンロード
+document.getElementById("downloadPDF").addEventListener("click", function() {
+
+  const canvas = createCertificate();
+
+  if (!canvas) return;
+
+  const imageData = canvas.toDataURL("image/png");
+
+  const { jsPDF } = window.jspdf;
+
+  const pdf = new jsPDF({
+    orientation: "landscape",
+    unit: "mm",
+    format: "a4"
+  });
+
+  pdf.addImage(imageData, "PNG", 0, 0, 297, 210);
+  pdf.save("発掘マスター認定証.pdf");
+
+  document.getElementById("certificateMessage").textContent =
+    "認定証をPDFでダウンロードしました！";
 });
 
   </script>
