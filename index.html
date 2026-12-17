@@ -387,19 +387,34 @@
 </section>
 
 <script>
+
 function checkCode() {
 
   const correctCode = "12345678";
 
   const input = document.getElementById("secretCode").value;
+  const message = document.getElementById("message");
 
+  // 8桁でなければエラー
+  if (input.length !== 8) {
+    message.textContent = "桁数が足りません。8桁の数字を入力してください。";
+    return;
+  }
+
+  // 数字以外が含まれていないか確認
+  if (!/^\d{8}$/.test(input)) {
+    message.textContent = "8桁の数字を入力してください。";
+    return;
+  }
+
+  // 正解判定
   if (input === correctCode) {
     window.location.href = "secret.html";
   } else {
-    document.getElementById("message").textContent =
-      "コードが違います。もう一度お試しください。";
+    message.textContent = "コードが違います。もう一度お試しください。";
   }
 }
+
 </script>
 
     
