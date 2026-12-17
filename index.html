@@ -150,24 +150,6 @@
     .design-text p {
       margin-bottom: 20px;
     } 
-
-    .guide {
-  margin: 40px auto;
-  max-width: 650px;
-  text-align: center;
-}
-
-.secret-trigger img {
-  width: 100%;
-  border-radius: 8px;
-  display: block;
-  opacity: 0.95;
-  transition: opacity 0.3s;
-}
-
-.secret-trigger:hover img {
-  opacity: 0.8;
-}
     
   </style>
 </head>
@@ -379,74 +361,6 @@
         </div>     
 
 </section>
-
-
-    
-  <div class="guide">
-  <p>解説の見方</p>
-
-  <a href="access.html" class="secret-trigger">
-    <img src="secret-note.png" alt="研究者の古い観察ノート" />
-  </a>
-</div>
-    
-
-    
-    
-    <section class="card">
-  <h2>Secret Access</h2>
-
-  <p>
-    特別な8桁のコードを入力してください。
-  </p>
-
-  <input
-    type="password"
-    id="secretCode"
-    maxlength="8"
-    inputmode="numeric"
-    placeholder="8桁の数字"
-    style="padding: 12px; border-radius: 8px; width: 180px;"
-  />
-
-  <button class="button" onclick="checkCode()">
-    UNLOCK
-  </button>
-
-  <p id="message"></p>
-</section>
-
-<script>
-
-function checkCode() {
-
-  const correctCode = "12345678";
-
-  const input = document.getElementById("secretCode").value;
-  const message = document.getElementById("message");
-
-  // 8桁でなければエラー
-  if (input.length !== 8) {
-    message.textContent = "桁数が足りません。8桁の数字を入力してください。";
-    return;
-  }
-
-  // 数字以外が含まれていないか確認
-  if (!/^\d{8}$/.test(input)) {
-    message.textContent = "8桁の数字を入力してください。";
-    return;
-  }
-
-  // 正解判定
-  if (input === correctCode) {
-    window.location.href = "secret.html";
-  } else {
-    message.textContent = "コードが違います。もう一度お試しください。";
-  }
-}
-
-</script>
-
     
 
     <footer>
