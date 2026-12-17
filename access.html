@@ -262,7 +262,6 @@ document.getElementById("quizForm").addEventListener("submit", function(event) {
   event.preventDefault();
 
   let correctCount = 0;
-  let enteredCode = "";
 
   for (let i = 1; i <= 8; i++) {
     const answer = document.getElementById("q" + i).value.trim();
@@ -273,24 +272,36 @@ document.getElementById("quizForm").addEventListener("submit", function(event) {
       return;
     }
 
-    enteredCode += answer;
-
     if (answer === correctAnswers[i - 1]) {
       correctCount++;
     }
   }
 
+  // 正解数を右側の枠に表示
+  const scoreNumber = document.getElementById("scoreNumber");
+
+  scoreNumber.textContent = correctCount;
+
+  // いったん色を通常色に戻す
+  scoreNumber.classList.remove("success");
+
   if (correctCount === 8) {
+
+    // 全問正解なら緑色にする
+    scoreNumber.classList.add("success");
+
     document.getElementById("message").textContent =
       "全問正解です！扉が開きます……";
 
     setTimeout(function() {
       window.location.href = "secret.html";
-    }, 1000);
+    }, 1500);
 
   } else {
+
     document.getElementById("message").textContent =
-      "残念！8問中、正解は " + correctCount + " 問です。もう一度挑戦してください！";
+      "残念！もう一度挑戦してください。";
+
   }
 });
 
