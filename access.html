@@ -97,13 +97,13 @@
 
     <section class="card">
       <p>
-        ここまでたどり着いたあなたへ。<br>
+        ここにたどり着いたあなたへ。<br>
         以下の8問に挑戦してください。
       </p>
 
       <p>
         それぞれの答えを数字で入力してください。
-        8問の答えを順番につなげると、扉を開くための数字になります。
+        第1問から第8問の答えを順番につなげると、扉を開くための数字になります。
       </p>
     </section>
 
@@ -166,49 +166,54 @@
   </div>
 
   <script>
-    const correctAnswers = [
-      "8",
-      "0",
-      "3",
-      "5",
-      "5",
-      "3",
-      "1",
-      "9"
-    ];
+   
+const correctAnswers = [
+  "8",
+  "0",
+  "3",
+  "5",
+  "5",
+  "3",
+  "1",
+  "9"
+];
 
-    document.getElementById("quizForm").addEventListener("submit", function(event) {
-      event.preventDefault();
+document.getElementById("quizForm").addEventListener("submit", function(event) {
+  event.preventDefault();
 
-      let enteredCode = "";
+  let correctCount = 0;
+  let enteredCode = "";
 
-      for (let i = 1; i <= 8; i++) {
-        const answer = document.getElementById("q" + i).value.trim();
+  for (let i = 1; i <= 8; i++) {
+    const answer = document.getElementById("q" + i).value.trim();
 
-        if (answer === "") {
-          document.getElementById("message").textContent =
-            "すべての問題に回答してください。";
-          return;
-        }
+    if (answer === "") {
+      document.getElementById("message").textContent =
+        "すべての問題に回答してください。";
+      return;
+    }
 
-        enteredCode += answer;
-      }
+    enteredCode += answer;
 
-      const correctCode = correctAnswers.join("");
+    if (answer === correctAnswers[i - 1]) {
+      correctCount++;
+    }
+  }
 
-      if (enteredCode === correctCode) {
-        document.getElementById("message").textContent =
-          "正解です！扉が開きます……";
+  if (correctCount === 8) {
+    document.getElementById("message").textContent =
+      "全問正解です！扉が開きます……";
 
-        setTimeout(function() {
-          window.location.href = "secret.html";
-        }, 1000);
+    setTimeout(function() {
+      window.location.href = "secret.html";
+    }, 1000);
 
-      } else {
-        document.getElementById("message").textContent =
-          "残念！答えをもう一度確認してください。";
-      }
-    });
+  } else {
+    document.getElementById("message").textContent =
+      "残念！8問中、正解は " + correctCount + " 問です。もう一度挑戦してください！";
+  }
+});
+
   </script>
 
 </body>
