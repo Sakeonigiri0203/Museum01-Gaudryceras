@@ -187,7 +187,84 @@
     .button:hover {
       opacity: 0.85;
     }
-        
+
+    /* 問題文 */
+.question-list {
+  margin-bottom: 30px;
+}
+
+.question-list p {
+  margin: 10px 0;
+}
+
+/* 回答欄と正解数の横並び */
+.answer-layout {
+  display: flex;
+  align-items: stretch;
+  gap: 15px;
+}
+
+/* 回答欄 */
+.answer-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.answer-title {
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #d9b991;
+}
+
+/* 8個の回答マス */
+.answer-inputs {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.answer-inputs input {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: 48px;
+  padding: 5px;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+/* 正解数の枠 */
+.score-panel {
+  width: 110px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  background: #211d1a;
+  border: 2px solid #d9b991;
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* スマートフォン向け */
+@media (max-width: 600px) {
+  .answer-layout {
+    flex-wrap: wrap;
+  }
+
+  .answer-area {
+    flex-basis: 100%;
+  }
+
+  .score-panel {
+    width: 100%;
+    height: 100px;
+  }
+}
       </style>
 </head>
 
@@ -212,76 +289,73 @@
       </p>
     </section>
 
-   <section class="card">
+  <section class="card">
 
-  <div class="quiz-layout">
+  <!-- 問題文を先にまとめて表示 -->
+  <div class="question-list">
 
-    <!-- 左側：問題 -->
-    <div>
+    <p>第1問：北海道大学総合博物館は北10条西何丁目にありますか？</p>
 
-      <form id="quizForm">
+    <p>第2問：北海道大学総合博物館の入場料はいくらですか？（無料の場合は0）</p>
 
-        <div class="question">
-          <label>第1問：北海道大学総合博物館は通常、週に何日休館しますか？</label>
-          <input type="number" id="q1" min="0" required>
-        </div>
+    <p>第3問：この博物館の展示は何階までありますか？</p>
 
-        <div class="question">
-          <label>第2問：北海道大学総合博物館の入場料はいくらですか？（無料の場合は0）</label>
-          <input type="number" id="q2" min="0" required>
-        </div>
+    <p>第4問：このコースターの厚みは約何ミリですか？</p>
 
-        <div class="question">
-          <label>第3問：この博物館の展示は何階までありますか？</label>
-          <input type="number" id="q3" min="0" required>
-        </div>
+    <p>第5問：北海道大学総合博物館は、通常午後何時まで開館していますか？</p>
 
-        <div class="question">
-          <label>第4問：北海道大学総合博物館は、通常10:00 ～ 1『?』:00まで開館しています。『?』に入る数字はいくつですか？</label>
-          <input type="number" id="q4" min="0" required>
-        </div>
+    <p>第6問：WEBページの制作に記載されているメンバーの所属先は全部で何種類ですか？</p>
 
-        <div class="question">
-          <label>第5問：北海道大学総合博物館は北10条西何丁目にありますか？</label>
-          <input type="number" id="q5" min="0" required>
-        </div>
+    <p>第7問：北海道大学総合博物館は通常、週に何日休館しますか？</p>
 
-        <div class="question">
-          <label>第6問：北海道大学総合博物館のミュージアムショップは『ほとろ』、カフェは『ほらす』ではない。両方とも間違えている。『』の中で間違えている文字数は何文字ですか？</label>
-          <input type="number" id="q6" min="0" required>
-        </div>
-
-        <div class="question">
-          <label>第7問：このゴードリセラスのコースターのデザインのもととなったデザイン画像は、解説ページの上から何番目の画像ですか？</label>
-          <input type="number" id="q7" min="0" required>
-        </div>
-
-        <div class="question">
-          <label>第8問：このコースターの厚みは約何ミリですか？</label>
-          <input type="number" id="q8" min="0" required>
-        </div>
-
-        <button type="submit">答え合わせ</button>
-
-      </form>
-
-    </div>
-
-    <!-- 右側：正解数 -->
-    <div class="score-panel">
-
-      <div class="score-title">正解数</div>
-
-      <div class="score-number" id="scoreNumber">－</div>
-
-      <div class="score-total">/ 8 問</div>
-
-    </div>
+    <p>第8問：このコースターのデザインのもととなったデザイン画像は、完成品の画像も含めて上から何番目ですか？</p>
 
   </div>
 
+  <!-- 回答欄と正解数 -->
+  <form id="quizForm">
+
+    <div class="answer-layout">
+
+      <div class="answer-area">
+
+        <div class="answer-title">回答</div>
+
+        <div class="answer-inputs">
+
+          <input type="number" id="q1" min="0" required>
+          <input type="number" id="q2" min="0" required>
+          <input type="number" id="q3" min="0" required>
+          <input type="number" id="q4" min="0" required>
+          <input type="number" id="q5" min="0" required>
+          <input type="number" id="q6" min="0" required>
+          <input type="number" id="q7" min="0" required>
+          <input type="number" id="q8" min="0" required>
+
+        </div>
+
+      </div>
+
+      <!-- 正解数の表示 -->
+      <div class="score-panel">
+
+        <div class="score-title">正解数</div>
+
+        <div class="score-number" id="scoreNumber">－</div>
+
+        <div class="score-total">/ 8 問</div>
+
+      </div>
+
+    </div>
+
+    <button type="submit">答え合わせ</button>
+
+  </form>
+
   <p id="message"></p>
-     
+
+</section>
 <!-- 全問正解後に表示する認定証発行画面 -->
 <div id="certificateArea" style="display: none;">
 
