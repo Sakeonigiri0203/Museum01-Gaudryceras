@@ -88,13 +88,6 @@
       color: #d9b991;
     }
 
-    .quiz-layout {
-  display: grid;
-  grid-template-columns: 1fr 150px;
-  gap: 20px;
-  align-items: stretch;
-}
-
     .score-panel {
       background: #211d1a;
       border: 2px solid #d9b991;
@@ -505,7 +498,7 @@ function createCertificate() {
   ctx.textAlign = "center";
   ctx.fillStyle = "#5a321f";
   ctx.font = "bold 64px sans-serif";
-  ctx.fillText("発掘マスター認定証", 600, 190);
+  ctx.fillText("隠し要素到達認定証【１】", 600, 190);
 
   // 飾り線
   ctx.strokeStyle = "#b58b5e";
@@ -537,7 +530,7 @@ function createCertificate() {
   ctx.font = "32px sans-serif";
   ctx.fillText("上の者は、隠し要素を発見し、", 600, 565);
   ctx.fillText("８問すべてのクイズに正解し、隠しコンテンツまで到達しました。", 600, 615);
-  ctx.fillText("よって、これを称します。", 600, 615);
+  ctx.fillText("よって、これを称します。", 600, 665);/*右の成分は前の文の数字から変える。*/
 
   // 日付
   const today = new Date();
