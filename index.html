@@ -173,7 +173,60 @@
       font-size: 0.85rem;
       color: #ccb59a;
     }
+
     
+/* お知らせコーナー */
+.news-section {
+  margin: 30px 0 40px;
+}
+
+.news-section h2 {
+  color: #e6c8a0;
+  margin-bottom: 16px;
+}
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.news-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(217,185,145,0.35);
+  border-radius: 10px;
+  color: #f3e6d3;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.news-item:hover {
+  background: rgba(217,185,145,0.16);
+  border-color: #d9b991;
+  transform: translateX(4px);
+}
+
+.news-date {
+  color: #d9b991;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.news-content {
+  font-size: 1rem;
+}
+
+.news-new {
+  color: #e6c8a0;
+  font-size: 0.75rem;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
   </style>
 </head>
 <body>
@@ -236,6 +289,38 @@
         指導：北野一平・湯浅万紀子・中澤祐一（総合博物館）<br>
       </p>  
     </section>
+      
+<!-- お知らせコーナー -->
+<div class="news-section">
+
+  <h2>プロトタイプ紹介</h2>
+
+  <div class="news-list">
+
+    <a href="news-01.html" class="news-item">
+      <span class="news-date">
+        2026-12-19
+        <span class="news-new">NEW</span>
+      </span>
+      <span class="news-content">
+        ○○○○○○○○○○○
+      </span>
+    </a>
+
+    <a href="news-02.html" class="news-item">
+      <span class="news-date">
+        2026-12-15
+      </span>
+      <span class="news-content">
+        ○○○○○○○○○○○
+      </span>
+    </a>
+
+  </div>
+
+</div>
+<!-- お知らせコーナーここまで -->
+
 
     <section class="card">
     <h2>購入者さま限定コンテンツ<br>
