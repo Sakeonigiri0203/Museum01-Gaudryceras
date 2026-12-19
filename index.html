@@ -151,41 +151,41 @@
       margin-bottom: 20px;
     } 
 
-    .secret-entry {
-      text-align: center;
-      margin-top: 50px;
-      opacity: 0.85;
-    }
-    
-    .secret-entry img {
-      width: 100%;
-      max-width: 260px;
-      border-radius: 8px;
-      transition: 0.3s ease;
-    }
-    
-    .secret-entry img:hover {
-      opacity: 0.8;
-      transform: scale(1.02);
-    }
-    
-    .secret-entry p {
-      font-size: 0.85rem;
-      color: #ccb59a;
-    }
-
-    .secret-entry {
+   .secret-entry {
   display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 50px;
+  opacity: 0.85;
+}
+
+.secret-entry > div {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 30px; /* 画像同士の間隔 */
+  width: 200px;
 }
 
 .secret-entry img {
-  width: 200px; /* 画像の大きさ */
-  height: auto;
+  width: 100%;
+  max-width: 260px;
+  border-radius: 8px;
+  transition: 0.3s ease;
   display: block;
 }
-    
+
+.secret-entry img:hover {
+  opacity: 0.8;
+  transform: scale(1.02);
+}
+
+.secret-entry p {
+  font-size: 0.85rem;
+  color: #ccb59a;
+  margin-top: 8px;
+  text-align: center;
+}
 /* お知らせコーナー */
 .news-section {
   margin: 30px 0 40px;
@@ -484,16 +484,22 @@
 
 </section>
 
-            <section class="secret-entry">
-          <a href="access.html">
-            <img src="3-1.png" alt="商品ポップ" />
-          </a>
-          <p>コースターのポップ</p>
+          <section class="secret-entry">
 
-              <a>
-              <img src="4-1.png" alt="北海道大学総合博物館" />
-              </a>
-        </section>
+  <div>
+    <a href="access.html">
+      <img src="3-1.png" alt="商品ポップ" />
+    </a>
+    <p>コースターのポップ</p>
+  </div>
+
+  <div>
+    <a>
+      <img src="4-1.png" alt="北海道大学総合博物館" />
+    </a>
+  </div>
+
+</section>
     
         <footer>
           Original Page of Gaudryceras tenuiliratum
