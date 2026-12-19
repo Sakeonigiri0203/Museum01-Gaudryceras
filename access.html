@@ -136,7 +136,7 @@
       color: #ff492e;
     }
     
-    @media (max-width: 600px) {
+    /*@media (max-width: 600px) {
       .quiz-layout {
         grid-template-columns: 1fr;
       }
@@ -149,7 +149,7 @@
       .score-number {
         font-size: 3rem;
       }
-    }
+    }*/
 
      /* 認定証作成 */
       #certificateArea {
@@ -401,7 +401,8 @@
   <p id="certificateMessage"></p>
 
   <a class="button" href="secret.html">
-    認定証は発行しないで、限定コンテンツへ進む
+    ボーナスコンテンツへ進む<br>
+    ※認定証を発行したい場合は、先に発行してからここを押してください。
   </a>
 
 </div>
@@ -496,10 +497,7 @@ function createCertificate() {
   const ctx = canvas.getContext("2d");
 
   // 背景
-  ctx.fillStyle = "#8f6b25,
-        #d4af37,
-        #a67c28,
-        #e6c76a";
+  ctx.fillStyle = "#d4af37"
   ctx.fillRect(0, 0, 1200, 850);
 
   // 外枠
