@@ -452,13 +452,14 @@ document.getElementById("quizForm").addEventListener("submit", function(event) {
     scoreNumber.classList.add("success");
 
     document.getElementById("message").textContent =
-      "全問正解です！発掘マスター認定！";
+      "全問正解です！！";
 
     // 認定証の入力画面を表示
     document.getElementById("certificateArea").style.display = "block";
 
-    // クイズの再回答を防止
-    document.getElementById("quizForm").style.display = "none";
+   // 回答欄と答え合わせボタンだけを隠す
+    document.querySelector(".answer-area").style.display = "none";
+    document.querySelector('#quizForm button[type="submit"]').style.display = "none";
 
     // 認定証の入力画面まで移動
     document.getElementById("certificateArea").scrollIntoView({
@@ -572,7 +573,7 @@ document.getElementById("downloadPNG").addEventListener("click", function() {
   if (!canvas) return;
 
   const link = document.createElement("a");
-  link.download = "発掘マスター認定証.png";
+  link.download = "認定証[1].png";
   link.href = canvas.toDataURL("image/png");
   link.click();
 
@@ -599,7 +600,7 @@ document.getElementById("downloadPDF").addEventListener("click", function() {
   });
 
   pdf.addImage(imageData, "PNG", 0, 0, 297, 210);
-  pdf.save("発掘マスター認定証.pdf");
+  pdf.save("認定証[1].pdf");
 
   document.getElementById("certificateMessage").textContent =
     "認定証をPDFでダウンロードしました！";
