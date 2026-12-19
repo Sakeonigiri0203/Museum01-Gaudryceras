@@ -344,9 +344,9 @@
       <!-- 正解数の表示 -->
       <div class="score-panel">
 
-        <div class="score-title">正解数</div>
+      <!--div class="score-title">正解数</div-->
 
-        <div class="score-number" id="scoreNumber"></div>
+        <div class="score-number" id="scoreNumber">-</div>
 
         <!--div class="score-total">/ 8 問</div-->
 
@@ -465,13 +465,13 @@ document.getElementById("quizForm").addEventListener("submit", function(event) {
       behavior: "smooth"
     });
 
-  } else {
+  } /*else {
 
     document.getElementById("message").textContent =
       "残念！8問中、正解は " + correctCount +
       " 問です。もう一度挑戦してください！";
 
-  }
+  }*/
 });
 
 
