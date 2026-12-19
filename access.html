@@ -574,7 +574,7 @@ document.getElementById("downloadPNG").addEventListener("click", function() {
   if (!canvas) return;
 
   const link = document.createElement("a");
-  link.download = "認定証[1].png";
+  link.download = "Acceptance[1].png";
   link.href = canvas.toDataURL("image/png");
   link.click();
 
@@ -601,7 +601,7 @@ document.getElementById("downloadPDF").addEventListener("click", function() {
   });
 
   pdf.addImage(imageData, "PNG", 0, 0, 297, 210);
-  pdf.save("認定証[1].pdf");
+  pdf.save("Acceptance[1].pdf");
 
   document.getElementById("certificateMessage").textContent =
     "認定証をPDFでダウンロードしました！";
