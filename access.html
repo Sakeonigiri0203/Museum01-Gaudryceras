@@ -526,7 +526,7 @@ function createCertificate() {
   // ニックネーム
   ctx.fillStyle = "#3b2b21";
   ctx.font = "36px sans-serif";
-  ctx.fillText("次の者は、すべての謎を解き明かしたことをここに認定します。", 600, 340);
+  //ctx.fillText("次の者は、すべての謎を解き明かしたことをここに認定します。", 600, 340);
 
   // 長い名前にも対応
   let nameFontSize = 66;
@@ -543,9 +543,9 @@ function createCertificate() {
   // 認定文
   ctx.fillStyle = "#3b2b21";
   ctx.font = "32px sans-serif";
-  ctx.fillText("上の者は、隠し要素を発見し、", 600, 565);
+  ctx.fillText("上の者は、解説ページから隠し要素を発見し、", 600, 565);
   ctx.fillText("８問すべてのクイズに正解し、隠しコンテンツまで到達しました。", 600, 615);
-  ctx.fillText("よって、これを称します。", 600, 665);/*右の成分は前の文の数字から変える。*/
+  ctx.fillText("よって、これを賞します。", 600, 665);/*右の成分は前の文の数字から変える。*/
 
   // 日付
   const today = new Date();
@@ -561,7 +561,8 @@ function createCertificate() {
   // 発行元
   ctx.font = "24px sans-serif";
   ctx.fillStyle = "#6b3e27";
-  ctx.fillText("北海道大学総合博物館限定・発掘ラバーコースター", 600, 760);
+  ctx.fillText("2025年度（令和7年度）北海道大学総合博物館　学生企画", 600, 760);
+  ctx.fillText("北海道大学総合博物館限定・発掘！ラバーコースター制作グループ", 600, 815);
 
   return canvas;
 }
