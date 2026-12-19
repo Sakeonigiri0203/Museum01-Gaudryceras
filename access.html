@@ -515,7 +515,7 @@ function createCertificate() {
   // タイトル
   ctx.textAlign = "center";
   ctx.fillStyle = "#5a321f";
-  ctx.font = "bold 40px sans-serif";
+  ctx.font = "bold 48px sans-serif";
   ctx.fillText("隠しコンテンツ　到達認定証【１】", 600, 180);
 
   // 飾り線
@@ -527,7 +527,7 @@ function createCertificate() {
   ctx.stroke();
 
   // ニックネーム
-  let nameFontSize = 55;
+  let nameFontSize = 37;
   ctx.font = "bold " + nameFontSize + "px sans-serif";
 
   while (ctx.measureText(nickname).width > 850 && nameFontSize > 32) {
