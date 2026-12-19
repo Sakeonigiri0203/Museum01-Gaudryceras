@@ -89,22 +89,21 @@
       color: #d9b991;
     }
 
-    .score-panel {
-      background: #211d1a;
-      border: 2px solid #d9b991;
-      border-radius: 14px;
-      padding: 15px;
-      text-align: center;
-    
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    
-      position: sticky;
-      top: 20px;
-      height: 180px;
-    }
+   .score-panel {
+  width: 110px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 10px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
     
     .score-title {
       color: #d9b991;
@@ -117,8 +116,8 @@
   font-weight: 400;
   color: #ff492e;
   background: #100705;
-  padding: 8px 10px;
-  border: 1px solid #572017;
+  padding: 12px 10px;
+  border: 2px solid #ff492e;
   border-radius: 5px;
   text-shadow:
     0 0 3px #ff492e,
@@ -136,21 +135,16 @@
       color: #ff492e;
     }
     
-    /*@media (max-width: 600px) {
-      .quiz-layout {
-        grid-template-columns: 1fr;
-      }
-    
-      .score-panel {
-        position: static;
-        height: 110px;
-      }
-    
-      .score-number {
-        font-size: 3rem;
-      }
-    }*/
-
+    @media (max-width: 600px) {
+    .score-panel {
+      width: 100%;
+      height: 100px;
+    }
+  
+    .score-number {
+      font-size: 3rem;
+    }
+  }
      /* 認定証作成 */
       #certificateArea {
         margin-top: 25px;
